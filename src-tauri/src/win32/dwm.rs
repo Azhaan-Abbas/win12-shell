@@ -103,7 +103,7 @@ mod imp {
                 let _ = DwmSetWindowAttribute(
                     hwnd,
                     DWMWA_WINDOW_CORNER_PREFERENCE,
-                    (&pref as *const _).cast::<c_void>(),
+                    std::ptr::from_ref(&pref).cast::<c_void>(),
                     size_of::<i32>() as u32,
                 );
             }
