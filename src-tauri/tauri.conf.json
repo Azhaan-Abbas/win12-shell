@@ -1,0 +1,75 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Win12 Shell",
+  "version": "2.1.0",
+  "identifier": "com.win12shell.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "wallpaper",
+        "title": "Win12 Shell Wallpaper",
+        "url": "/?mode=wallpaper",
+        "width": 1920,
+        "height": 1080,
+        "x": 0,
+        "y": 0,
+        "decorations": false,
+        "resizable": false,
+        "skipTaskbar": true,
+        "shadow": false,
+        "visible": true
+      },
+      {
+        "label": "taskbar",
+        "title": "Win12 Shell Taskbar",
+        "url": "/?mode=taskbar",
+        "width": 1920,
+        "height": 1080,
+        "x": 0,
+        "y": 0,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "resizable": false,
+        "skipTaskbar": true,
+        "shadow": false,
+        "visible": true,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "publisher": "Win12 Shell Project",
+    "category": "Utility",
+    "shortDescription": "True Windows 11 Desktop Overlay & Live 3D Ribbon Wallpaper Shell",
+    "longDescription": "Native dual-layer Windows 11 desktop experience: attaches interactive 3D cursor-reactive ribbon wallpapers behind your real desktop icons via WorkerW while floating a full-screen click-through Liquid Glass 5-pill taskbar, Start Menu, Smart Bar, Win12 File Explorer, and Win12 Settings Hub.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

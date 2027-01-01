@@ -1,0 +1,41 @@
+.win12-glass {
+  background: var(--surface-glass);
+  backdrop-filter: var(--backdrop-filter);
+  -webkit-backdrop-filter: var(--backdrop-filter);
+  border: 1px solid var(--border-luminous);
+  box-shadow: var(--shadow-floating);
+  transition: background 0.45s var(--ease-win12), border-color 0.45s var(--ease-win12), box-shadow 0.45s var(--ease-win12);
+}
+
+.win12-glass-strong {
+  background: var(--surface-glass-strong);
+  backdrop-filter: var(--backdrop-filter);
+  -webkit-backdrop-filter: var(--backdrop-filter);
+  border: 1px solid var(--border-luminous);
+  box-shadow: var(--shadow-floating);
+}
+
+.win12-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: var(--radius-full);
+  background: var(--surface-glass-subtle);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s var(--ease-win12), border-color 0.2s var(--ease-win12), transform 0.2s var(--ease-win12);
+}
+
+.win12-chip:hover {
+  background: var(--surface-glass-hover);
+}
+
+.win12-chip[data-active="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 6px 18px var(--accent-soft);
+}

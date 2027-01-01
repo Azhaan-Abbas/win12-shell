@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-scene="neon-plum">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Win12 Shell — Scenes Engine</title>
+      <script>
+      (function () {
+        var m = new URLSearchParams(window.location.search).get("mode");
+        if (m === "taskbar" || m === "wallpaper") {
+          document.documentElement.setAttribute("data-mode", m);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+name: Build Win12 Shell Windows 11 EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install npm dependencies
+        run: npm install
+
+      - name: TypeScript type-check & Vite build
+        run: npx tsc --noEmit && npm run build
+
+      - name: Build Win12 Shell (.exe + NSIS installer)
+        run: npm run tauri build
+
+      - name: Upload Windows Installer & EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Win12-Shell-Clean-Rebuild-Installer
+          path: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
+            src-tauri/target/release/win12-shell.exe
+            EMERGENCY-RESTORE-WINDOWS-11.bat
+          if-no-files-found: warn
